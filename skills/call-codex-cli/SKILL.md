@@ -66,9 +66,15 @@ extra writable directories, and do not use bypass flags.
 
 ## Invoke once
 
-Run Codex in the target workspace. Start an ephemeral session, ignore inherited
-user config and execpolicy rules, and capture only the final response in a
-host-managed temporary file. Do not return Codex's progress stream or stderr.
+Run Codex in the target workspace. Before invoking it, create one unique
+host-managed directory with `mktemp -d` (for example,
+`mktemp -d "${TMPDIR:-/tmp}/call-codex-cli.XXXXXX"`). Put the final result,
+stdout, and stderr files inside that directory; do not use a fixed `/tmp` path.
+Register cleanup immediately (for example, `trap 'rm -rf "$temp_dir"' EXIT`)
+so the directory is removed on success, failure, or interruption. Start an
+ephemeral session, ignore inherited user config and execpolicy rules, and
+capture only the final response. Do not return Codex's progress stream or
+stderr.
 Codex CLI currently has no per-invocation flag to disable discovered Skills, so
 the child-task constraint against delegation is required. If the child attempts
 to invoke another agent, stop the run and return a concise failure.
@@ -83,9 +89,9 @@ codex exec
   --sandbox read-only
   -c 'approval_policy="never"'
   --color never
-  --output-last-message <temporary-result-file>
+  --output-last-message <temporary-directory>/result.md
   "<child task>"
-  > <temporary-stdout-log> 2> <temporary-stderr-log>
+  > <temporary-directory>/stdout.log 2> <temporary-directory>/stderr.log
 ```
 
 Write shape:
@@ -99,14 +105,14 @@ codex exec
   -c 'approval_policy="never"'
   -c 'sandbox_workspace_write.network_access=false'
   --color never
-  --output-last-message <temporary-result-file>
+  --output-last-message <temporary-directory>/result.md
   "<child task>"
-  > <temporary-stdout-log> 2> <temporary-stderr-log>
+  > <temporary-directory>/stdout.log 2> <temporary-directory>/stderr.log
 ```
 
 Pass the child task safely as one argument or through stdin. Never concatenate
-untrusted task text into shell syntax. Read the temporary result file, return
-only its compact contents, then remove all temporary files.
+untrusted task text into shell syntax. Read only `result.md` for the compact
+child response; the cleanup trap removes every temporary file.
 
 If model connectivity is restricted by the host sandbox, use the host's normal
 approval flow for the Codex process. This does not authorize `--search`,

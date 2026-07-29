@@ -75,7 +75,12 @@ behalf.
 ## Invoke once
 
 Run Claude in the target workspace so it can discover repository context
-locally. Start a fresh, non-persistent print session and disable non-managed
+locally. Before invoking it, create one unique host-managed directory with
+`mktemp -d` (for example,
+`mktemp -d "${TMPDIR:-/tmp}/call-claude-code.XXXXXX"`) and register cleanup
+immediately (for example, `trap 'rm -rf "$temp_dir"' EXIT`). Capture Claude's
+text result and stderr inside that directory rather than using a fixed `/tmp`
+path. Start a fresh, non-persistent print session and disable non-managed
 hooks, slash commands, and external MCP servers.
 
 Read-only shape:
@@ -93,6 +98,7 @@ claude -p
   --allowedTools "Read,Glob,Grep"
   --output-format text
   "<child task>"
+  > <temporary-directory>/result.md 2> <temporary-directory>/stderr.log
 ```
 
 Write shape:
@@ -110,12 +116,14 @@ claude -p
   --allowedTools "Read,Glob,Grep,Edit,Write,Bash(<exact validation command>)"
   --output-format text
   "<child task>"
+  > <temporary-directory>/result.md 2> <temporary-directory>/stderr.log
 ```
 
 Omit `Bash` from both write-tool lists when no validation command is justified.
 
 Pass the child task through a safely quoted argument or stdin. Never concatenate
-untrusted task text into shell syntax.
+untrusted task text into shell syntax. Read only `result.md` for the compact
+child response; the cleanup trap removes every temporary file.
 
 If model connectivity is restricted by the host sandbox, use the host's normal
 approval flow for the Claude process. This does not authorize bypassing Claude

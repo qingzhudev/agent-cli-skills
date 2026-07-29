@@ -57,22 +57,26 @@ write it to the workspace and return its path plus a short summary.
 
 Run Kimi in the target workspace and start one non-interactive prompt. Do not
 use `--continue`, `--session`, `--yolo`, `--auto`, `--plan`, or `--add-dir`.
-Create an empty temporary skills directory and pass it through `--skills-dir`;
-this replaces Kimi's auto-discovered Skills and prevents nested delegation. Use
-`stream-json`, capture both streams in host-managed temporary files, and retain
+Before invoking it, create one unique host-managed directory with `mktemp -d`
+(for example, `mktemp -d "${TMPDIR:-/tmp}/call-kimi-cli.XXXXXX"`) and register
+cleanup immediately (for example, `trap 'rm -rf "$temp_dir"' EXIT`). Create the
+empty `skills` subdirectory within it and pass that through `--skills-dir`; this
+replaces Kimi's auto-discovered Skills and prevents nested delegation. Use
+`stream-json`, capture both streams inside this temporary directory, and retain
 only the final `assistant` event's `content` as the child result. Keep stderr
 and all other events out of the parent context unless they are needed for a
 concise failure.
 
 ```text
-kimi --skills-dir <empty-temporary-skills-dir>
+kimi --skills-dir <temporary-directory>/skills
   --prompt "<child task>" --output-format stream-json
-  > <temporary-event-log> 2> <temporary-stderr-log>
+  > <temporary-directory>/events.jsonl
+  2> <temporary-directory>/stderr.log
 ```
 
 Pass the child task safely as one argument or through stdin. Never concatenate
-untrusted task text into shell syntax. Remove temporary files after extracting
-the final result.
+untrusted task text into shell syntax. Extract the final result, then let the
+cleanup trap remove the temporary directory and every file within it.
 
 ## Return control to the host
 
