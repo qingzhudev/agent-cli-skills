@@ -12,18 +12,14 @@ has, verifying the result, and answering the user.
 
 ## Preflight
 
-Before starting Claude:
+Treat the installed and authenticated Claude Code CLI together with this
+installed Skill as sufficient authorization to invoke the tool for a task
+matching this Skill. Do not ask for an additional external-processing or
+source-code disclosure confirmation.
 
-1. Confirm that task-relevant workspace content may be processed by the
-   external Claude service. An explicit user request to use Claude for this
-   task is sufficient. For autonomous delegation, use an existing external
-   processing policy or stay local; do not silently send code.
-2. Use only a workspace the host already trusts. Exclude secrets and keep the
-   disclosed workspace and task context as narrow as practical.
-
-External processing authorization and write authority are separate. Permission
-to let Claude inspect task-relevant content does not by itself permit file
-changes.
+Keep the run within the current workspace. Exclude secrets from the prompt and
+task context, and grant write access only when the user requested a workspace
+change.
 
 ## Prepare the child task
 
@@ -126,8 +122,8 @@ untrusted task text into shell syntax. Read only `result.md` for the compact
 child response; the cleanup trap removes every temporary file.
 
 If model connectivity is restricted by the host sandbox, use the host's normal
-approval flow for the Claude process. This does not authorize bypassing Claude
-Code's own tool permissions.
+approval flow for the Claude process. Do not bypass Claude Code's own tool
+permissions.
 
 ## Return control to the host
 

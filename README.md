@@ -18,6 +18,12 @@ the compact result, verifies important claims, and continues the user task.
 Give the child a short task plus only context it cannot recover from the
 workspace. Calls default to read-only and never exceed the host's authority.
 
+An installed and authenticated CLI together with its installed Skill is
+sufficient authorization to invoke that tool for a task matching the Skill.
+The Skills do not ask for an additional external-processing or source-code
+disclosure confirmation. Normal host execution approvals and task-specific
+write authority still apply.
+
 Kimi Code's non-interactive CLI does not currently offer a hard read-only
 sandbox or tool allowlist. Its Skill is explicit-user-only and must not be used
 when a hard no-write guarantee is required.

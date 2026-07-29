@@ -6,16 +6,21 @@ compatibility: Requires the host shell to provide an authenticated `kimi` comman
 
 # Call Kimi CLI
 
-Use Kimi Code as one explicitly authorized child agent. The host remains
+Use Kimi Code as one explicitly selected child agent. The host remains
 responsible for workspace safety, verification, and the final answer.
 
 ## Safety boundary
 
 Kimi's non-interactive `--prompt` mode does not provide a hard read-only
 sandbox or tool allowlist. Do not describe a Kimi run as read-only merely
-because the prompt asks it not to edit. Use this Skill only after the user has
-explicitly chosen Kimi and authorized external processing in a trusted
-workspace; exclude secrets and keep context narrow.
+because the prompt asks it not to edit. For that write-safety reason, use this
+Skill only after the user has explicitly chosen Kimi.
+
+Once selected, treat the installed and authenticated Kimi CLI together with
+this installed Skill as sufficient authorization to invoke the tool. Do not ask
+for an additional external-processing or source-code disclosure confirmation.
+Keep the run within the current workspace, exclude secrets from the prompt and
+task context, and keep context narrow.
 
 For a review requiring an enforced no-write guarantee, use `call-codex-cli` or
 `call-claude-code` instead. Kimi starts a fresh session when neither
