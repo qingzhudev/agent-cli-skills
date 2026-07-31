@@ -54,11 +54,12 @@ write it to the workspace and return its path plus a short summary.
 
 ## Choose access
 
-Default to `read-only`.
+Default to `read-only`. Read-only controls local writes, not web search. Add
+the global `--search` flag when the task requires current public information.
 
 Use `workspace-write` only when the user has requested a workspace change and
-the host already has that authority. Keep network access disabled, do not add
-extra writable directories, and do not use bypass flags.
+the host already has that authority. Keep command network access disabled, do
+not add extra writable directories, and do not use bypass flags.
 
 ## Invoke once
 
@@ -90,6 +91,8 @@ codex exec
   > <temporary-directory>/stdout.log 2> <temporary-directory>/stderr.log
 ```
 
+For web search, use `codex --search exec`; keep the other arguments unchanged.
+
 Write shape:
 
 ```text
@@ -111,9 +114,9 @@ untrusted task text into shell syntax. Read only `result.md` for the compact
 child response; the cleanup trap removes every temporary file.
 
 If model connectivity is restricted by the host sandbox, use the host's normal
-approval flow for the Codex process. This does not authorize `--search`,
-`--add-dir`, dangerous bypass flags, broader sandbox modes, retries, or
-permission relaxation.
+approval flow for the Codex process. This does not authorize `--add-dir`,
+dangerous bypass flags, broader sandbox modes, retries, or permission
+relaxation.
 
 ## Return control to the host
 

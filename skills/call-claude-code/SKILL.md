@@ -54,10 +54,11 @@ write it to the workspace and return its path plus a short summary.
 
 ## Choose access
 
-Default to read-only.
+Default to read-only. Read-only controls local writes, not web access.
 
-For read-only work, make only `Read`, `Glob`, and `Grep` available. Tell Claude
-not to modify files.
+For read-only work, make `Read`, `Glob`, and `Grep` available. Add `WebSearch`
+and `WebFetch` when the task requires a URL or current public information. Tell
+Claude not to modify files.
 
 Use write access only when the user has requested a workspace change and the
 host already has that authority. Make `Edit` and `Write` available. Add Bash
@@ -65,8 +66,8 @@ only for exact validation commands that are already justified by the project;
 do not allow unrestricted Bash.
 
 Do not bypass Claude Code permissions. Do not expand the working directory,
-install software, authenticate accounts, or enable network tools on the child's
-behalf.
+install software, authenticate accounts, or enable other network tools on the
+child's behalf.
 
 ## Invoke once
 
@@ -96,6 +97,9 @@ claude -p
   "<child task>"
   > <temporary-directory>/result.md 2> <temporary-directory>/stderr.log
 ```
+
+For web research, add `WebSearch,WebFetch` to both tool lists. `--no-chrome`
+disables Chrome integration, not these built-in tools.
 
 Write shape:
 
