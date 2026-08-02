@@ -3,7 +3,7 @@
   "owner": {
     "name": "qingzhudev"
   },
-  "description": "Skills that synchronously delegate bounded coding tasks to local CLI agents (Claude Code, Codex CLI, Kimi CLI).",
+  "description": "Skills that synchronously delegate bounded coding tasks to local CLI agents (Claude Code, Codex CLI).",
   "plugins": [
     {
       "name": "agent-cli-skills",
@@ -11,8 +11,7 @@
       "description": "Bounded delegation to local CLI coding agents — each skill hands off a small task and returns a compact result.",
       "skills": [
         "./skills/call-claude-code",
-        "./skills/call-codex-cli",
-        "./skills/call-kimi-cli"
+        "./skills/call-codex-cli"
       ]
     }
   ]

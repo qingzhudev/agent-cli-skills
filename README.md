@@ -8,8 +8,6 @@ Portable Skills that let an AI agent call CLI-based coding agents.
   delegate one bounded coding task to Claude Code.
 - [`call-codex-cli`](skills/call-codex-cli/SKILL.md) — synchronously delegate
   one bounded coding task to Codex CLI with an enforced sandbox.
-- [`call-kimi-cli`](skills/call-kimi-cli/SKILL.md) — synchronously invoke Kimi
-  Code when the user explicitly authorizes it.
 
 ## Calling model
 
@@ -23,10 +21,6 @@ sufficient authorization to invoke that tool for a task matching the Skill.
 The Skills do not ask for an additional external-processing or source-code
 disclosure confirmation. Normal host execution approvals and task-specific
 write authority still apply.
-
-Kimi Code's non-interactive CLI does not currently offer a hard read-only
-sandbox or tool allowlist. Its Skill is explicit-user-only and must not be used
-when a hard no-write guarantee is required.
 
 The host owns scheduling: sequential by default, parallel only for independent
 read-only tasks, and at most one writer per workspace.
